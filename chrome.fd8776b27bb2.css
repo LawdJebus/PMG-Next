@@ -1,0 +1,76 @@
+/* Shared presentation tokens for the existing application chrome.
+   No canvas, project, input event, layout geometry or rendering rules. */
+:root {
+  --pmg-ui-surface:var(--panel);
+  --pmg-ui-control:var(--raised);
+  --pmg-ui-inset:var(--recess);
+  --pmg-ui-border:var(--line);
+  --pmg-ui-ink:var(--text);
+  --pmg-ui-muted:var(--muted);
+  --pmg-ui-active:var(--accent);
+  --pmg-ui-selected:var(--selected);
+  --pmg-ui-control-radius:8px;
+  --pmg-ui-panel-radius:12px;
+  --pmg-ui-floating-shadow:0 3px 14px #00000014;
+  --pmg-ui-title-size:13px;
+  --pmg-ui-title-weight:650;
+}
+:root[data-theme=dark]{--pmg-ui-floating-shadow:0 3px 14px #00000045}
+#header46 .menuPanel46,.focus48window,#studio60overview,.s60dialog {
+  border-color:var(--pmg-ui-border)!important;
+  border-radius:var(--pmg-ui-panel-radius)!important;
+  box-shadow:var(--pmg-ui-floating-shadow)!important;
+}
+#header46 .headerIcon46,#header46 .appMenu46>summary,#header46 .exportMenu46>summary,
+#header46 .pmg-menu-tabs button,.focus48head button,.s60head button {
+  border-radius:var(--pmg-ui-control-radius)!important;
+}
+#header46 .menuTitle46,.focus48head strong,.s60head strong,.m3sheethead strong {
+  color:var(--pmg-ui-ink);
+  font-weight:var(--pmg-ui-title-weight)!important;
+  letter-spacing:-.25px;
+}
+#header46 .menuPanel46 button:focus-visible,#header46 summary:focus-visible,
+#header46 .headerActions46 button:focus-visible,.focus48head button:focus-visible,
+.s60head button:focus-visible,.mobilebar button:focus-visible,.m3sheethead button:focus-visible {
+  outline:2px solid var(--pmg-ui-active)!important;
+  outline-offset:-3px!important;
+}
+/* In Studio, docked panels should not cast floating-window shadows. */
+body[data-workspace=studio]:not([data-touch61]) .focus48window,
+body[data-workspace=studio]:not([data-touch61]) #studio60overview {box-shadow:none!important}
+body[data-workspace=studio]:not([data-touch61]) .focus48head,
+body[data-workspace=focus]:not([data-touch61]) .focus48head {
+  background:var(--pmg-ui-surface);border-bottom-color:var(--pmg-ui-border);
+}
+/* Touch retains its original gestures and sheet heights. Visual hierarchy only. */
+body[data-touch61] .mobilebar {background:var(--pmg-ui-surface)!important}
+body[data-touch61] .mobilebar button {
+  border-radius:var(--pmg-ui-control-radius)!important;
+  color:var(--pmg-ui-muted)!important;
+  font-weight:550!important;
+}
+body[data-touch61] .mobilebar button.active {
+  background:var(--pmg-ui-selected)!important;
+  border-color:transparent!important;
+  color:var(--pmg-ui-active)!important;
+  font-weight:700!important;
+}
+body[data-touch61] .m3sheethead {
+  background:var(--pmg-ui-surface)!important;
+  border-bottom-color:var(--pmg-ui-border)!important;
+}
+body[data-touch61] .m3sheethead button {
+  background:transparent!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+  border-radius:var(--pmg-ui-control-radius)!important;
+}
+body[data-touch61] .m3sheethead .m3grip {color:var(--pmg-ui-muted)!important}
+body[data-touch61] .m3sheethead strong {font-size:15px!important}
+body[data-touch61] #header46 .project46 input {font-weight:550!important}
+@media (max-width:360px) {
+  body[data-touch61] #header46 .brand46 {letter-spacing:-1px!important}
+  body[data-touch61] #header46 .brand46 .led {width:9px!important;height:9px!important}
+  body[data-touch61] #header46 .headerActions46 {gap:0!important}
+}
