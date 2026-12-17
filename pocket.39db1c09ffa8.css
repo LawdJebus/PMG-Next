@@ -1,0 +1,22 @@
+/* Pocket 8.3 — compact opaque surfaces, no backdrop filters or new editor actions. */
+body[data-touch61][data-pmg-pocket] #pmgShapeDock{gap:4px;padding-top:4px;background:var(--panel)}
+body[data-touch61][data-pmg-pocket] #pmgShapeDock .pmg-dock-head{gap:4px}
+body[data-touch61][data-pmg-pocket] #pmgShapeDock .pmg-dock-link{font-weight:600;letter-spacing:-.15px}
+body[data-touch61][data-pmg-pocket] #pmgShapeDock .pmg-dock-shapes button{border-radius:var(--pmg-r08);background:var(--raised);border-color:transparent}
+body[data-touch61][data-pmg-pocket] #pmgShapeDock .pmg-dock-shapes button:active,body[data-touch61][data-pmg-pocket] #pmgShapeDock .pmg-dock-shapes button.pmg-dragging{border-color:var(--accent);background:var(--selected)}
+body[data-touch61][data-pmg-pocket] #mSelection:not([hidden]){border-radius:var(--pmg-r12)!important;padding:2px 6px!important}
+body[data-touch61][data-pmg-pocket] #t612Color:not([hidden]){padding:5px 8px 8px;gap:6px;border-radius:var(--pmg-r16);max-height:calc(100% - 60px);box-shadow:0 3px 12px #0002}
+body[data-touch61][data-pmg-pocket] #t612Color .t612Head{min-height:44px;gap:2px;margin:0}
+body[data-touch61][data-pmg-pocket] #t612Color .t612Head strong{font-size:14px;min-width:0}
+body[data-touch61][data-pmg-pocket] #t612Color .t612Head button{border:1px solid transparent;box-shadow:none!important;background:transparent;min-width:44px;min-height:44px;border-radius:var(--pmg-r08);padding:4px}
+body[data-touch61][data-pmg-pocket] #t612Color #t612Expand{min-width:62px;padding:4px 8px;background:var(--raised);border-color:var(--line);font-size:12px;font-weight:600}
+body[data-touch61][data-pmg-pocket] #t612Color:not([data-expanded=true]) .t612ColorRow{display:none!important}
+body[data-touch61][data-pmg-pocket] #t612Color[data-expanded=true] .t612ColorRow{grid-template-columns:44px minmax(0,1fr);order:0}
+body[data-touch61][data-pmg-pocket] #t612Color .t612Head{order:-2}
+body[data-touch61][data-pmg-pocket] #t612Palette{order:-1;gap:5px}
+body[data-touch61][data-pmg-pocket] #t612Palette button{min-height:44px;height:44px;border-radius:var(--pmg-r08);outline-offset:0}
+body[data-touch61][data-pmg-pocket] #t612Color #t612SV{height:clamp(72px,14dvh,110px);border-radius:var(--pmg-r08)}
+body[data-touch61][data-pmg-pocket] #t612Color .t612Foot{display:none!important}
+body[data-touch61][data-pmg-pocket] #t612Color button:focus-visible,body[data-touch61][data-pmg-pocket] #t612Color input:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+@media (max-width:350px){body[data-touch61][data-pmg-pocket] #t612Color:not([hidden]){left:4px;right:4px;padding-inline:5px}body[data-touch61][data-pmg-pocket] #t612Palette{gap:3px}}
+@media (orientation:landscape) and (max-height:550px){body[data-touch61][data-pmg-pocket] #t612Color:not([hidden]):not([data-expanded=true]){bottom:8px;top:auto;width:min(340px,46%);height:auto;max-height:calc(100% - 16px)}body[data-touch61][data-pmg-pocket] #t612Color[data-dock=top]:not([hidden]):not([data-expanded=true]){bottom:auto;top:8px!important}}

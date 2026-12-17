@@ -1,0 +1,45 @@
+/* PMG 8.2: opaque, geometric, consistent radii; no renderer changes. */
+:root{--pmg-r04:4px;--pmg-r08:8px;--pmg-r12:12px;--pmg-r16:16px;--pmg-r24:24px}
+#header46 .brand46 .pmg-wordmark{display:block;width:82px;height:auto;flex:none;color:var(--text);overflow:visible}
+.pmg-wordmark-dot{fill:var(--accent)}
+#pmgShapeDock{display:grid;gap:4px;padding:6px 8px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:var(--pmg-r16);box-sizing:border-box;z-index:16;user-select:none;max-width:100%}
+#pmgShapeDock[data-mode=Studio],#pmgShapeDock[data-mode=Canvas]{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);width:min(360px,calc(100% - 24px));box-shadow:0 3px 12px #0002}
+#pmgShapeDock[data-mode=Studio]{border-radius:var(--pmg-r08);box-shadow:none}
+#pmgShapeDock .pmg-dock-head{display:flex;align-items:center;gap:8px;min-height:26px;font-size:10px;font-weight:650;letter-spacing:1px;color:var(--muted)}
+#pmgShapeDock .pmg-dock-mode{margin-right:auto;letter-spacing:0;font-weight:500;opacity:.8}
+#pmgShapeDock .pmg-dock-head input{width:32px;height:26px;padding:2px;background:var(--raised);border:1px solid var(--line);border-radius:var(--pmg-r08);cursor:pointer}
+#pmgShapeDock .pmg-dock-style{font-size:11px;min-height:26px;padding:2px 8px;border-radius:var(--pmg-r08);box-shadow:none}
+#pmgShapeDock .pmg-dock-shapes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+#pmgShapeDock .pmg-dock-shapes button{display:grid;place-items:center;min-width:0;width:100%;height:34px;min-height:34px;padding:3px;background:var(--raised);color:var(--text);border:1px solid var(--line);border-radius:var(--pmg-r08);box-shadow:none;touch-action:none;cursor:grab}
+#pmgShapeDock .pmg-dock-shapes button svg{width:100%;max-width:38px;height:27px;pointer-events:none}
+#pmgShapeDock .pmg-dock-shapes button:active,#pmgShapeDock .pmg-dock-shapes button.pmg-dragging{color:var(--accent);border-color:var(--accent);background:var(--selected);cursor:grabbing}
+#pmgShapeDock button:focus-visible,#pmgShapeDock input:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+body[data-touch61] #pmgShapeDock{position:relative;flex:0 0 auto;width:100%;padding:3px 8px 5px;border:0;border-top:1px solid var(--line);border-radius:0;gap:3px;box-shadow:none}
+body[data-touch61] #pmgShapeDock .pmg-dock-head{min-height:44px}
+body[data-touch61] #pmgShapeDock .pmg-dock-head input,body[data-touch61] #pmgShapeDock .pmg-dock-style{min-width:44px;min-height:44px}
+body[data-touch61] #pmgShapeDock .pmg-dock-shapes button{height:44px;min-height:44px}
+body[data-touch61] #header46 .brand46 .pmg-wordmark{width:65px}
+@media(max-width:350px){body[data-touch61] #header46 .brand46 .pmg-wordmark{width:55px}body[data-touch61] #pmgShapeDock .pmg-dock-shapes{gap:2px}body[data-touch61] #pmgShapeDock{padding-inline:6px}}
+@media(orientation:landscape) and (max-height:550px){body[data-touch61] #pmgShapeDock .pmg-dock-head{min-height:26px}body[data-touch61] #pmgShapeDock .pmg-dock-head input,body[data-touch61] #pmgShapeDock .pmg-dock-style{min-height:32px}}
+@media(prefers-reduced-motion:no-preference){#pmgShapeDock button{transition:background-color .12s,border-color .12s,color .12s}}
+/* The legacy builder remains the style configuration source, not a second primitive launcher. */
+body[data-pmg-identity] .pmg-legacy-geometry,body[data-pmg-identity] .pmg-legacy-insert{display:none!important}
+body[data-touch61][data-pmg-identity] #t612Detailed{display:none!important}
+body[data-touch61][data-pmg-identity] #t612Color:not([data-expanded=true]) #t612ColorRow{order:2}
+body[data-touch61][data-pmg-identity] #t612Palette{order:1}
+body[data-touch61][data-pmg-identity] #t612Color:not([data-expanded=true]) .t612ColorRow{grid-template-columns:44px minmax(0,1fr) 44px}
+#pmgShapeDock .pmg-dock-link,#pmgShapeDock .pmg-dock-move,#pmgTouchTools,.pmg-advanced-link{display:none}
+#pmgShapeDock[data-mode=Canvas] .pmg-dock-move{display:grid;place-items:center;min-height:26px;width:25px;padding:0;box-shadow:none;border:0;background:transparent;cursor:grab;touch-action:none;font-size:20px;letter-spacing:0}
+body[data-touch61][data-pmg-identity] .mobilebar{display:none!important}
+body[data-touch61] #pmgShapeDock .pmg-dock-head{gap:4px;letter-spacing:0}
+body[data-touch61] #pmgShapeDock .pmg-dock-head>span{display:none}
+body[data-touch61] #pmgShapeDock .pmg-dock-link{display:block;flex:1;min-width:44px;min-height:44px;background:transparent;border:1px solid transparent;box-shadow:none;border-radius:var(--pmg-r08);font-size:12px;padding:4px 8px;white-space:nowrap}
+body[data-touch61] #pmgShapeDock .pmg-dock-link[aria-pressed=true],body[data-touch61] #pmgTouchTools[aria-pressed=true]{color:var(--accent);background:var(--selected)}
+body[data-touch61] #pmgShapeDock .pmg-dock-style{min-width:52px;padding-inline:8px;max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body[data-touch61] #pmgTouchTools{display:grid!important;place-items:center;font-size:20px;line-height:1}
+body[data-touch61] .m3more .pmg-advanced-link{display:block;min-height:44px;width:100%;margin:6px 0}
+body[data-touch61] #pmgShapeDock .pmg-dock-head input{width:44px;flex:none}
+/* Safe area is part of the permanent dock, not a second toolbar. */
+body[data-touch61] #pmgShapeDock{padding-bottom:max(6px,env(safe-area-inset-bottom,0px))}
+@media (orientation:landscape) and (max-height:550px){body[data-touch61] #pmgShapeDock{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:center}body[data-touch61] #pmgShapeDock .pmg-dock-head{gap:2px;min-height:44px}}
+body[data-touch61][data-pmg-identity] #mSelection button:disabled{display:none!important}
