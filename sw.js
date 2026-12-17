@@ -1,0 +1,5 @@
+const CACHE='pmg-shell-bb57e91599fbaec9';
+const ASSETS=["./","./index.html","./editor.86e2f54a48b0.js","./editor.91a3e086487f.css","./platform.410ec6af2233.js","./components.374c4dae19e2.js","./components.546d503e0ef0.css","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png"];
+self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS))));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('pmg-shell-')&&key!==CACHE)await caches.delete(key);await self.clients.claim()})()));
+self.addEventListener('fetch',event=>{const r=event.request;const u=new URL(r.url);if(r.method!=='GET'||u.origin!==self.location.origin)return;const base=new URL(self.registration.scope);if(r.mode==='navigate'&&(u.pathname===base.pathname||u.pathname===base.pathname+'index.html')){event.respondWith(caches.open(CACHE).then(c=>c.match('./index.html')).then(v=>v||fetch(r)));return;}if(!ASSETS.some(a=>new URL(a,base).href===u.href))return;event.respondWith(caches.open(CACHE).then(c=>c.match(r)).then(v=>v||fetch(r)));});
