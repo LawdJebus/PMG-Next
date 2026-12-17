@@ -1,0 +1,30 @@
+/* One project entry point for Studio, Focus and Touch. No canvas or editor geometry changes. */
+#header46[data-pmg-project] [hidden],#header46[data-pmg-project] .pmg-project-retained{display:none!important}
+#header46[data-pmg-project] #theme53,#header46[data-pmg-project] .headerRule46{display:none!important}
+#header46[data-pmg-project] #appMenu46{flex:1 1 100px!important;min-width:0!important;max-width:380px;position:relative}
+#header46[data-pmg-project] #appMenu46>summary{display:flex!important;width:100%!important;min-width:0!important;justify-content:space-between!important;gap:4px;padding:4px 8px!important;height:38px!important;color:var(--text);font-weight:650;font-size:14px;letter-spacing:-.3px}
+#header46[data-pmg-project] .pmg-project-name{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;text-align:left}
+#header46[data-pmg-project] #appMenu46>summary svg{width:16px;height:16px;color:var(--muted)}
+#header46 #appMenu46 .menuPanel46[data-pmg-project-menu]{width:300px;min-width:0;max-width:calc(100vw - 16px);max-height:min(65dvh,520px);overflow:auto;padding:10px;gap:0;overscroll-behavior:contain}
+#header46 .pmg-project-top{display:flex;align-items:center;gap:6px;min-height:32px;padding:0 6px 6px;border-bottom:1px solid var(--line);font-size:13px;color:var(--text)}
+#header46 .pmg-project-page{display:flex;flex-direction:column;gap:8px;min-width:0;padding-top:8px}
+#header46 .pmg-project-identity{display:grid;gap:4px;padding:3px 4px 8px;border-bottom:1px solid var(--line)}
+#header46 .pmg-project-identity label{font-size:11px;color:var(--muted)}
+#header46 .pmg-project-identity #projectName46{width:100%;height:34px;background:var(--raised);border:1px solid var(--line);padding:4px 8px;font-size:14px}
+#header46 .pmg-project-identity #saveState46,#header46 .pmg-project-identity #saveState46[data-state=error]{position:static;width:auto;height:auto;clip-path:none;max-width:100%;padding:1px 0;white-space:normal;overflow:visible;border:0;background:transparent;font-size:11px;pointer-events:auto}
+#header46 .pmg-project-grid,#header46 .pmg-project-links{display:grid;gap:2px}
+#header46 .pmg-project-links{border-top:1px solid var(--line);padding-top:5px}
+#header46 #appMenu46 button.pmg-project-action{display:flex;align-items:center;gap:9px;min-height:36px;height:auto;padding:6px 8px;border-radius:7px;line-height:1.2;font-size:13px;font-weight:550}
+#header46 .pmg-project-action span{flex:1;min-width:0}#header46 .pmg-project-action svg{width:17px;height:17px;color:var(--muted)}
+#header46 #appMenu46 button.pmg-project-back{width:32px;min-width:32px;min-height:32px;justify-content:center;padding:0}
+#header46 .pmg-project-page .pmg-release{border-top:0;margin-top:0}
+#header46 .pmg-project-page .pmg-profile,#header46 .pmg-project-page .pmg-interface{margin-top:0}
+body[data-touch61] .m3more [hidden]{display:none!important}
+@media (pointer:coarse),(max-width:850px){
+ #header46[data-pmg-project] #appMenu46{max-width:none;position:static}
+ #header46[data-pmg-project] #appMenu46>summary{height:44px!important;min-height:44px!important;font-size:15px}
+ #header46 #appMenu46 .menuPanel46[data-pmg-project-menu]{width:min(310px,calc(100vw - 16px));max-height:calc(100dvh - 122px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));max-height:min(65dvh,calc(100dvh - 122px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)));left:8px;right:auto}
+ #header46 #appMenu46 button.pmg-project-action{min-height:44px;font-size:14px}
+ #header46 .pmg-project-identity #projectName46{height:44px;font-size:16px}
+ #header46 #appMenu46 button.pmg-project-back{min-width:44px;min-height:44px}
+}
