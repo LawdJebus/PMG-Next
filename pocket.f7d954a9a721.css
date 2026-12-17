@@ -1,0 +1,77 @@
+/* Pocket 8.3 — compact opaque surfaces, no backdrop filters or new editor actions. */
+body[data-touch61][data-pmg-pocket] #pmgShapeDock{gap:4px;padding-top:4px;background:var(--panel)}
+body[data-touch61][data-pmg-pocket] #pmgShapeDock .pmg-dock-head{gap:4px}
+body[data-touch61][data-pmg-pocket] #pmgShapeDock .pmg-dock-link{font-weight:600;letter-spacing:-.15px}
+body[data-touch61][data-pmg-pocket] #pmgShapeDock .pmg-dock-shapes button{border-radius:var(--pmg-r08);background:var(--raised);border-color:transparent}
+body[data-touch61][data-pmg-pocket] #pmgShapeDock .pmg-dock-shapes button:active,body[data-touch61][data-pmg-pocket] #pmgShapeDock .pmg-dock-shapes button.pmg-dragging{border-color:var(--accent);background:var(--selected)}
+body[data-touch61][data-pmg-pocket] #mSelection:not([hidden]){border-radius:var(--pmg-r12)!important;padding:2px 6px!important}
+body[data-touch61][data-pmg-pocket] #t612Color:not([hidden]){padding:5px 8px 8px;gap:6px;border-radius:var(--pmg-r16);max-height:calc(100% - 60px);box-shadow:0 3px 12px #0002}
+body[data-touch61][data-pmg-pocket] #t612Color .t612Head{min-height:44px;gap:2px;margin:0}
+body[data-touch61][data-pmg-pocket] #t612Color .t612Head strong{font-size:14px;min-width:0}
+body[data-touch61][data-pmg-pocket] #t612Color .t612Head button{border:1px solid transparent;box-shadow:none!important;background:transparent;min-width:44px;min-height:44px;border-radius:var(--pmg-r08);padding:4px}
+body[data-touch61][data-pmg-pocket] #t612Color #t612Expand{min-width:62px;padding:4px 8px;background:var(--raised);border-color:var(--line);font-size:12px;font-weight:600}
+body[data-touch61][data-pmg-pocket] #t612Color:not([data-expanded=true]) .t612ColorRow{display:none!important}
+body[data-touch61][data-pmg-pocket] #t612Color[data-expanded=true] .t612ColorRow{grid-template-columns:44px minmax(0,1fr);order:0}
+body[data-touch61][data-pmg-pocket] #t612Color .t612Head{order:-2}
+body[data-touch61][data-pmg-pocket] #t612Palette{order:-1;gap:5px}
+body[data-touch61][data-pmg-pocket] #t612Palette button{min-height:44px;height:44px;border-radius:var(--pmg-r08);outline-offset:0}
+body[data-touch61][data-pmg-pocket] #t612Color #t612SV{height:clamp(72px,14dvh,110px);border-radius:var(--pmg-r08)}
+body[data-touch61][data-pmg-pocket] #t612Color .t612Foot{display:none!important}
+body[data-touch61][data-pmg-pocket] #t612Color button:focus-visible,body[data-touch61][data-pmg-pocket] #t612Color input:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+@media (max-width:350px){body[data-touch61][data-pmg-pocket] #t612Color:not([hidden]){left:4px;right:4px;padding-inline:5px}body[data-touch61][data-pmg-pocket] #t612Palette{gap:3px}}
+@media (orientation:landscape) and (max-height:550px){body[data-touch61][data-pmg-pocket] #t612Color:not([hidden]):not([data-expanded=true]){bottom:8px;top:auto;width:min(340px,46%);height:auto;max-height:calc(100% - 16px)}body[data-touch61][data-pmg-pocket] #t612Color[data-dock=top]:not([hidden]):not([data-expanded=true]){bottom:auto;top:8px!important}}
+/* 8.3.1: viewport-level drag image remains above UI; only the existing drop endpoint commits. */
+#pmgDockGhost[hidden],#pmgSurfaceTray[hidden]{display:none!important}
+#pmgDockGhost{position:fixed;left:0;top:0;z-index:2147483647;pointer-events:none;will-change:transform;line-height:0;opacity:.92}
+#pmgDockGhost[data-over=false]{opacity:.64}
+#pmgDockGhost canvas,#pmgDockGhost svg{width:100%;height:100%;display:block;pointer-events:none}
+body[data-pmg-dock-dragging] #dropPreview{visibility:hidden!important}
+body[data-pmg-dock-dragging] #stage.libraryDrop{outline:none!important}
+/* Never replay the entrance animation at the end of a drag/settle cycle. */
+body[data-touch61][data-pmg-pocket]>main>aside{animation:none!important}
+body[data-touch61][data-pmg-pocket][data-touch611settle]>main>aside{animation:none!important}
+/* Direct surface choices, no Library or old Style tab. */
+#pmgSurfaceTray{display:none}
+body[data-touch61] #pmgSurfaceTray:not([hidden]){position:fixed;left:8px;right:8px;margin:auto;max-width:400px;z-index:120;display:grid;gap:6px;padding:6px 8px 8px;border:1px solid var(--line);border-radius:var(--pmg-r16);background:var(--panel);color:var(--text);box-shadow:0 3px 12px #0002;max-height:calc(100dvh - 112px);overflow:auto}
+.pmg-surface-head{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding-left:4px;font-size:14px}
+.pmg-surface-head button{width:44px;height:44px;min-height:44px;font-size:23px;background:transparent;border:0;box-shadow:none;padding:0}
+.pmg-surface-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.pmg-surface-grid button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;min-height:46px;padding:3px;border:1px solid transparent;border-radius:var(--pmg-r08);background:var(--raised);font-size:11px;box-shadow:none}
+.pmg-surface-grid button canvas{width:52px;height:27px;object-fit:contain;pointer-events:none}
+.pmg-surface-grid button[aria-pressed=true],body[data-touch61] #pmgShapeDock .pmg-dock-style[aria-expanded=true]{background:var(--selected);color:var(--accent);border-color:var(--accent)}
+body[data-touch61][data-pmg-pocket] #sw45tabs [data-sw45tab=create]{display:none!important}
+body[data-touch61][data-pmg-pocket] #sw45tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+body[data-touch61][data-pmg-pocket] #sw45,body[data-touch61][data-pmg-pocket] #touch61previewButton{display:none!important}
+@media (orientation:landscape) and (max-height:550px){body[data-touch61] #pmgSurfaceTray:not([hidden]){max-width:340px;left:auto;right:8px}}
+
+/* 8.3.2 — Craft: opaque single tray, current style swatches, and integrated top-edge resize. */
+body[data-touch61][data-pmg-pocket] #pmgShapeDock{padding-top:4px;gap:4px}
+body[data-touch61][data-pmg-pocket] #pmgShapeDock .pmg-dock-shapes{grid-row:1;background:var(--raised);border:1px solid var(--line);border-radius:var(--pmg-r12);padding:2px;gap:2px}
+body[data-touch61][data-pmg-pocket] #pmgShapeDock .pmg-dock-shapes button{background:transparent;border:1px solid transparent;color:var(--pmg-tray-ink,var(--text));box-shadow:none;padding:2px}
+body[data-touch61][data-pmg-pocket] #pmgShapeDock .pmg-dock-shapes button svg path{fill:var(--pmg-shape-fill,currentColor);stroke:var(--text);stroke-width:.4;stroke-opacity:.35;stroke-linejoin:round}
+body[data-touch61][data-pmg-pocket] #pmgShapeDock .pmg-dock-shapes button:active,body[data-touch61][data-pmg-pocket] #pmgShapeDock .pmg-dock-shapes button.pmg-dragging{border-color:var(--accent);background:var(--selected);color:var(--pmg-tray-ink)}
+body[data-touch61][data-pmg-pocket] #pmgShapeDock .pmg-dock-style{font-size:0;min-width:52px;min-height:44px;background:transparent;border-color:transparent;display:flex;align-items:center;justify-content:center;gap:5px;padding:4px}
+body[data-touch61][data-pmg-pocket] #pmgShapeDock .pmg-dock-style:before{content:'';display:block;width:26px;height:20px;border-radius:4px;background:var(--pmg-tray-ink,#666) var(--pmg-surface-sample,none) center/100% 100% no-repeat;border:1px solid var(--line)}
+body[data-touch61][data-pmg-pocket] #pmgShapeDock .pmg-dock-style:after{content:'';width:6px;height:6px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg) translateY(-2px)}
+body[data-touch61][data-pmg-pocket] #pmgShapeDock .pmg-dock-head input{background:transparent;border-color:transparent;border-radius:8px;padding:7px}
+/* Integrated top-edge grip: visible 48px bar; the header remains a drag target. */
+body[data-touch61][data-pmg-pocket] .m3sheethead{gap:4px!important;padding:12px 10px 0!important;min-height:60px!important;height:60px!important;box-sizing:border-box;border-bottom-color:var(--line)!important}
+body[data-touch61][data-pmg-pocket] .m3sheethead .m3grip{position:absolute!important;left:50%;top:0;transform:translateX(-50%);width:64px!important;min-width:64px!important;height:44px!important;margin:0!important;padding:0!important;flex:none!important;background:transparent!important;color:var(--muted)!important;z-index:1}
+body[data-touch61][data-pmg-pocket] .m3sheethead .m3grip:before{content:'';position:absolute;display:block;left:50%;top:6px;transform:translateX(-50%);width:48px;height:4px;border:0;border-radius:4px;background:currentColor;opacity:.72;transition:none}
+body[data-touch61][data-pmg-pocket] .m3sheethead .m3grip:after{content:none!important;display:none!important}
+body[data-touch61][data-pmg-pocket][data-touch611drag] .m3sheethead .m3grip{background:transparent!important;color:var(--accent)!important}
+body[data-touch61][data-pmg-pocket] #touch61nav{padding:0!important;border-radius:10px!important;box-shadow:none!important;overflow:visible}
+#pmgViewMenu[hidden]{display:none!important}
+body[data-touch61][data-pmg-pocket] #touch61nav #pmgViewTrigger{display:flex;width:auto;min-width:72px;padding:0 9px;gap:4px;height:44px}
+body[data-touch61][data-pmg-pocket] #pmgViewTrigger svg{width:16px;height:16px}
+body[data-touch61][data-pmg-pocket] #pmgViewMenu:not([hidden]){position:absolute;right:0;top:calc(100% + 6px);width:170px;padding:4px;display:grid;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 3px 12px #0002}
+body[data-touch61][data-pmg-pocket] #pmgViewMenu button{display:flex!important;align-items:center;justify-content:flex-start;gap:10px;width:100%;padding:0 10px;font-size:12px;white-space:nowrap;line-height:1.1}
+body[data-touch61][data-pmg-pocket] #pmgViewMenu #pmgTouchTools{display:flex!important;font-size:18px;gap:10px}
+body[data-touch61][data-pmg-pocket] #pmgViewMenu #pmgTouchTools span{font-size:12px}
+body[data-touch61][data-pmg-pocket] .pmg-surface-grid button{background:transparent;border-color:transparent;border-radius:8px}
+body[data-touch61][data-pmg-pocket] .pmg-surface-grid button[aria-pressed=true]{background:var(--selected);border-color:var(--accent)}
+@media (orientation:landscape) and (max-height:550px){body[data-touch61][data-pmg-pocket] #pmgShapeDock .pmg-dock-shapes{grid-row:auto;grid-column:2}body[data-touch61][data-pmg-pocket] #pmgShapeDock .pmg-dock-head{grid-row:1;grid-column:1}}
+@media(prefers-reduced-motion:reduce){body[data-touch61][data-pmg-pocket] #pmgShapeDock button{transition:none!important}}
+/* The legacy layers title also provides a pseudo-label; use one visible title only. */
+body[data-touch61][data-pmg-pocket][data-mobile-panel=layers] .right .m3sheethead strong:after{content:none!important}
+body[data-touch61][data-pmg-pocket][data-mobile-panel=layers] .layerWorkspace .layerheading h3{font-size:0!important;letter-spacing:normal!important}
