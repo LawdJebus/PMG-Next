@@ -1,0 +1,115 @@
+/* Shared presentation tokens for the existing application chrome.
+   No canvas, project, input event, layout geometry or rendering rules. */
+:root {
+  --pmg-ui-surface:var(--panel);
+  --pmg-ui-control:var(--raised);
+  --pmg-ui-inset:var(--recess);
+  --pmg-ui-border:var(--line);
+  --pmg-ui-ink:var(--text);
+  --pmg-ui-muted:var(--muted);
+  --pmg-ui-active:var(--accent);
+  --pmg-ui-selected:var(--selected);
+  --pmg-ui-control-radius:8px;
+  --pmg-ui-panel-radius:12px;
+  --pmg-ui-floating-shadow:0 3px 14px #00000014;
+  --pmg-ui-title-size:13px;
+  --pmg-ui-title-weight:650;
+}
+:root[data-theme=dark]{--pmg-ui-floating-shadow:0 3px 14px #00000045}
+#header46 .menuPanel46,.focus48window,#studio60overview,.s60dialog {
+  border-color:var(--pmg-ui-border)!important;
+  border-radius:var(--pmg-ui-panel-radius)!important;
+  box-shadow:var(--pmg-ui-floating-shadow)!important;
+}
+#header46 .headerIcon46,#header46 .appMenu46>summary,#header46 .exportMenu46>summary,
+#header46 .pmg-menu-tabs button,.focus48head button,.s60head button {
+  border-radius:var(--pmg-ui-control-radius)!important;
+}
+#header46 .menuTitle46,.focus48head strong,.s60head strong,.m3sheethead strong {
+  color:var(--pmg-ui-ink);
+  font-weight:var(--pmg-ui-title-weight)!important;
+  letter-spacing:-.25px;
+}
+#header46 .menuPanel46 button:focus-visible,#header46 summary:focus-visible,
+#header46 .headerActions46 button:focus-visible,.focus48head button:focus-visible,
+.s60head button:focus-visible,.mobilebar button:focus-visible,.m3sheethead button:focus-visible {
+  outline:2px solid var(--pmg-ui-active)!important;
+  outline-offset:-3px!important;
+}
+/* In Studio, docked panels should not cast floating-window shadows. */
+body[data-workspace=studio]:not([data-touch61]) .focus48window,
+body[data-workspace=studio]:not([data-touch61]) #studio60overview {box-shadow:none!important}
+body[data-workspace=studio]:not([data-touch61]) .focus48head,
+body[data-workspace=focus]:not([data-touch61]) .focus48head {
+  background:var(--pmg-ui-surface);border-bottom-color:var(--pmg-ui-border);
+}
+/* Touch retains its original gestures and sheet heights. Visual hierarchy only. */
+body[data-touch61] .mobilebar {background:var(--pmg-ui-surface)!important}
+body[data-touch61] .mobilebar button {
+  border-radius:var(--pmg-ui-control-radius)!important;
+  color:var(--pmg-ui-muted)!important;
+  font-weight:550!important;
+}
+body[data-touch61] .mobilebar button.active {
+  background:var(--pmg-ui-selected)!important;
+  border-color:transparent!important;
+  color:var(--pmg-ui-active)!important;
+  font-weight:700!important;
+}
+body[data-touch61] .m3sheethead {
+  background:var(--pmg-ui-surface)!important;
+  border-bottom-color:var(--pmg-ui-border)!important;
+}
+body[data-touch61] .m3sheethead button {
+  background:transparent!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+  border-radius:var(--pmg-ui-control-radius)!important;
+}
+body[data-touch61] .m3sheethead .m3grip {color:var(--pmg-ui-muted)!important}
+body[data-touch61] .m3sheethead strong {font-size:15px!important}
+body[data-touch61] #header46 .project46 input {font-weight:550!important}
+@media (max-width:360px) {
+  body[data-touch61] #header46 .brand46 {letter-spacing:-1px!important}
+  body[data-touch61] #header46 .brand46 .led {width:9px!important;height:9px!important}
+  body[data-touch61] #header46 .headerActions46 {gap:0!important}
+}
+
+/* 8.5.1: shared control state refinements. */
+:root {accent-color:var(--pmg-ui-active)}
+:root[data-theme=dark]{--pmg-ui-floating-shadow:0 3px 12px #00000030}
+.focus48window button:focus-visible,.focus48window input:focus-visible,.focus48window select:focus-visible{outline:2px solid var(--pmg-ui-active);outline-offset:1px}
+:root[data-theme=dark] .focus48window button:disabled{opacity:.65}
+
+/* 8.5.2 interaction consolidation */
+#library canvas{background:var(--recess)!important} #library button:not(:has(canvas[data-thumb])){height:65px;min-height:65px;gap:2px}
+.cat50search:focus-within{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)} .cat50search input:focus{outline:none!important;box-shadow:none!important}
+.cat50sources{background:var(--recess);padding:3px;border-radius:8px}.cat50sources button.active{background:var(--raised);border-color:var(--line)}
+.cat50side button.active{border-color:transparent!important;background:var(--recess)!important;color:var(--text)!important;box-shadow:inset 3px 0 var(--accent)!important}
+.cat50card:hover{border-color:var(--muted)}.cat50card.selected{border-color:var(--accent)!important}
+.cat50empty{min-height:45vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}.cat50empty p{margin:0}
+.catalogue50{resize:none!important}.catalogue50 .cat852grip{display:block;position:absolute;width:24px;height:24px;z-index:12;touch-action:none}.cat852grip[data-corner=nw]{left:0;top:0}.cat852grip[data-corner=ne]{right:0;top:0}.cat852grip[data-corner=sw]{left:0;bottom:0}.cat852grip[data-corner=se]{right:0;bottom:0}.catalogue50.maximized .cat852grip{display:none}.cat852grip:after{width:12px;height:12px;opacity:.38}.cat852grip:hover:after,.cat852grip.resizing57:after{opacity:1}
+@media(max-width:850px),(max-width:1050px) and (pointer:coarse){.catalogue50 .cat852grip{display:none}}
+#quickColor.mixed852::-webkit-color-swatch{background:var(--mixed852)!important}#quickColor.mixed852::-moz-color-swatch{background:var(--mixed852)!important}
+body[data-workspace=focus] nav.toolbar[data-window48=actions]{container-type:inline-size;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-content:start;gap:4px}nav.toolbar[data-window48=actions]>.focus48head{grid-column:1/-1}body[data-workspace=focus] nav.toolbar[data-window48=actions]>button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;padding:4px 1px;font-size:10px}nav.toolbar[data-window48=actions]>#del:hover{color:#c43c30}
+@container (max-width:270px){nav.toolbar[data-window48=actions]>button{grid-column:span 2}}
+.focus48window,.catalogue50{scrollbar-width:thin;scrollbar-color:var(--line) transparent}.focus48window input[type=number],.focus48window select{min-height:26px;border-radius:6px;color-scheme:light dark}.focus48window input[type=checkbox]{accent-color:var(--accent)}
+
+@media(min-width:851px){body[data-workspace=focus] main>nav.toolbar.focus48window[data-open48="1"]{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));align-content:start}body[data-workspace=focus] main>nav.toolbar.focus48window .focus48head{width:auto;grid-column:1/-1}body[data-workspace=focus] main>nav.toolbar.focus48window[data-fold48="1"]{display:block!important}}
+
+/* 8.5.3 adaptive window policies */
+.focus48head .grip48icon{display:none!important}
+body[data-workspace=focus] .focus48head{cursor:grab}body[data-workspace=focus] .focus48head:active{cursor:grabbing}
+#catalogue50{resize:none!important}#catalogue50 .cat852grip{display:block;position:absolute;z-index:20;width:24px;height:24px;background:transparent;touch-action:none}
+#catalogue50 .cat852grip:after{content:'';position:absolute;box-sizing:border-box;width:13px;height:13px;border:0 solid var(--muted);opacity:.65}
+#catalogue50 .cat852grip[data-corner=nw]:after{left:1px;top:1px;border-left-width:1.5px;border-top-width:1.5px;border-top-left-radius:9px}
+#catalogue50 .cat852grip[data-corner=ne]:after{right:1px;top:1px;border-right-width:1.5px;border-top-width:1.5px;border-top-right-radius:9px}
+#catalogue50 .cat852grip[data-corner=sw]:after{left:1px;bottom:1px;border-left-width:1.5px;border-bottom-width:1.5px;border-bottom-left-radius:9px}
+#catalogue50 .cat852grip[data-corner=se]:after{right:1px;bottom:1px;border-right-width:1.5px;border-bottom-width:1.5px;border-bottom-right-radius:9px}
+#catalogue50 .cat852grip:hover:after{border-color:var(--accent);opacity:1}#catalogue50.maximized .cat852grip{display:none}
+@media(max-width:850px){#catalogue50 .cat852grip{display:none}}
+.cat50scroll.empty853{display:flex;flex-direction:column}.cat50scroll.empty853 .cat50grid{display:none}.cat50scroll.empty853 .cat50empty{flex:1;min-height:0;padding:24px;justify-content:center}.cat50empty strong{font-size:15px;color:var(--text)}
+body[data-workspace=focus] #library .familygrid{grid-template-columns:repeat(auto-fill,minmax(62px,1fr))!important}body[data-workspace=focus] #library .familygrid button{max-width:110px}
+.sw45swatches button{flex:0 1 36px!important}.ap43swatches button,#ap43docColors button{max-width:42px}
+.tx41 .m3color label:has(input[type=range]){grid-template-columns:1fr 70px!important;gap:4px 8px!important}.tx41 .m3color label input[type=range]{height:24px!important;min-height:24px!important;margin:0!important}.tx41 .m3color label input[type=number]{height:28px!important;min-height:28px!important;font-size:12px!important}.tx41 .m3color{gap:7px!important}
+:root[data-theme=light] .focus48window input,:root[data-theme=light] .focus48window select{color-scheme:light}:root[data-theme=dark] .focus48window input,:root[data-theme=dark] .focus48window select{color-scheme:dark}
