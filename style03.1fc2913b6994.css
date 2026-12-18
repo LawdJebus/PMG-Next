@@ -1,0 +1,13 @@
+
+/* Shared application chrome only. Canvas, artwork and renderer are unaffected. */
+.pmg-interface{display:grid;gap:8px;margin:9px 4px 4px;padding:10px 0 2px;border-top:1px solid var(--line);min-width:0;color:var(--text)}
+.pmg-interface h3{font-size:11px;font-weight:650;letter-spacing:.025em;margin:0;color:var(--text);text-transform:none}
+.pmg-interface-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;min-width:0}
+#appMenu46 .pmg-interface select,#appMenu46 .pmg-interface button{min-height:36px;border:1px solid var(--line);border-radius:8px;background:var(--raised);color:var(--text)}
+#appMenu46 .pmg-interface button{width:100%;white-space:normal}
+.pmg-interface p{font-size:11px;color:var(--muted);line-height:1.45;margin:0;white-space:normal}
+#appMenu46 .pmg-interface :is(button,select):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#appMenu46 .pmg-interface button:disabled{opacity:.55}
+@media(pointer:coarse){#appMenu46 .pmg-interface :is(button,select){min-height:44px}}
+html[data-pmg-motion="reduced"] body[data-touch61]>main>aside,html[data-pmg-motion="reduced"] body[data-touch61][data-touch611settle]>main>aside,html[data-pmg-motion="reduced"] body[data-touch61] .m3sheethead .m3grip:after,html[data-pmg-motion="reduced"] #appMenu46,html[data-pmg-motion="reduced"] #appMenu46 *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+

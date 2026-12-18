@@ -1,0 +1,10 @@
+
+.pmg-release{display:grid;gap:7px;margin:9px 4px 4px;padding:10px 0 2px;border-top:1px solid var(--line);min-width:0;color:var(--text)}
+.pmg-release-heading{font-size:11px;font-weight:650;letter-spacing:.025em}
+.pmg-release p{font-size:11px;line-height:1.45;color:var(--muted);margin:0;white-space:normal;overflow-wrap:anywhere}
+#appMenu46 .pmg-release button{width:100%;min-height:36px;border:1px solid var(--line);border-radius:8px;text-align:center;background:var(--raised)}
+#appMenu46 .pmg-release button[hidden]{display:none!important}
+#appMenu46 .pmg-release button:disabled{opacity:.55;cursor:default}
+#appMenu46 .pmg-release button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+@media(pointer:coarse){#appMenu46 .pmg-release button{min-height:44px}}
+

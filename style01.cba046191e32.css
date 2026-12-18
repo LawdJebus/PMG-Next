@@ -1,0 +1,15 @@
+
+/* Shared component tokens; no overrides of document or canvas styles. */
+.pmg71-appearance{--pmg71-radius:8px;--pmg71-space:4px;padding:8px 4px 4px;min-width:0}
+.pmg71-appearance [hidden],#appMenu46 .menuSetting46[hidden]{display:none!important}
+.pmg71-choice{min-inline-size:0;padding:0;margin:0;border:0}
+.pmg71-choice legend{color:var(--text);font:600 12px var(--font);padding:0 0 7px}
+.pmg71-choice-track{display:flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:var(--pmg71-radius);background:var(--recess)}
+.pmg71-choice-option{position:relative;display:flex;flex:1;min-width:0;cursor:pointer}
+.pmg71-choice-option input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.pmg71-choice-option span{width:100%;display:grid;place-items:center;min-height:34px;padding:5px 8px;white-space:nowrap;font-size:12px;border:1px solid transparent;border-radius:6px;color:var(--text);pointer-events:none}
+.pmg71-choice-option input:checked+span{background:var(--raised);border-color:var(--accent);font-weight:650;color:var(--accent)}
+.pmg71-choice-option input:focus-visible+span{outline:2px solid var(--accent);outline-offset:1px}
+.pmg71-effective{padding:7px 2px 0;color:var(--muted);font-size:11px}
+@media (pointer:coarse){.pmg71-choice-option span{min-height:44px}}
+
